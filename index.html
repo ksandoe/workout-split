@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weekly Workout Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-glow page-glow-one"></div>
+    <div class="page-glow page-glow-two"></div>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Workout Split</p>
+          <h1>Weekly Workout Planner</h1>
+          <p class="hero-copy">
+            Build a balanced training week, assign muscle groups or exercises for each day,
+            and instantly catch recovery issues when the same muscle group appears on consecutive days.
+          </p>
+          <div class="hero-highlights">
+            <span class="hero-chip">7-day planning</span>
+            <span class="hero-chip">Muscle group tracking</span>
+            <span class="hero-chip">Recovery warnings</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <div class="toolbar-row">
+            <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle color theme">
+              <span class="theme-toggle-label">Dark mode</span>
+            </button>
+          </div>
+          <div class="hero-stat-card">
+            <span class="hero-stat-label">Goal</span>
+            <strong class="hero-stat-value">Train smarter</strong>
+            <p class="hero-stat-copy">Keep intensity high without stacking the same muscle group back to back.</p>
+          </div>
+          <button id="reset-button" class="secondary-button" type="button">Reset week</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="summary-panel">
+          <div class="section-heading-row">
+            <p class="panel-label">Weekly summary</p>
+            <h2>Your recovery balance</h2>
+            <p class="section-copy">A quick snapshot of training volume, exercise variety, and recovery overlap.</p>
+          </div>
+          <div class="planner-tools">
+            <label class="template-picker" for="template-select">
+              <span>Preset split</span>
+              <select id="template-select">
+                <option value="custom">Custom week</option>
+                <option value="push-pull-legs">Push / Pull / Legs</option>
+                <option value="upper-lower">Upper / Lower</option>
+                <option value="bro-split">Bro split</option>
+              </select>
+            </label>
+            <button id="apply-template" class="secondary-button" type="button">Apply template</button>
+          </div>
+          <div id="summary-metrics" class="summary-metrics"></div>
+        </section>
+
+        <section class="planner-section">
+          <div class="section-heading-row planner-heading-row">
+            <div>
+              <p class="panel-label">Weekly plan</p>
+              <h2>Map out each training day</h2>
+            </div>
+            <p class="section-copy planner-copy">Use muscle groups for recovery awareness and add exercises for detail.</p>
+          </div>
+          <div id="warning-banner" class="warning-banner hidden" aria-live="polite"></div>
+          <div id="planner-grid" class="planner-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="day-card-template">
+      <article class="day-card">
+        <div class="day-card-header">
+          <div class="day-card-title-group">
+            <button class="drag-handle" type="button" aria-label="Drag to reorder day">↕</button>
+            <span class="day-dot"></span>
+            <div>
+            <p class="day-name"></p>
+            <p class="day-status"></p>
+            </div>
+          </div>
+          <span class="warning-pill hidden">Consecutive warning</span>
+        </div>
+
+        <label>
+          <span>Muscle groups</span>
+          <input class="muscle-input" type="text" placeholder="Chest, shoulders" />
+        </label>
+
+        <label>
+          <span>Exercises</span>
+          <textarea class="exercise-input" rows="4" placeholder="Bench press, incline dumbbell press"></textarea>
+        </label>
+
+        <p class="helper-text">
+          Separate muscle groups with commas. Exercises are optional but useful for detail.
+        </p>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
